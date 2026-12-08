@@ -29,6 +29,34 @@ Validation F1 for the suspicious class determines the hyperparameters and which 
 
 Section 6 saves and reloads the trained pipeline, then predicts labels for an unlabeled sample of held-out flows. To try your own CSV, set `UPLOAD_CSV = True` in the optional cell and run it. Use `sample_flows.csv` as the template for the required numeric feature columns.
 
+## Streamlit deployment
+
+To demonstrate the practical application of our trained machine learning model,
+we developed an interactive Streamlit dashboard for network intrusion detection.
+
+The dashboard allows users to upload network traffic datasets, classify flows
+as Benign or Suspicious, and visualize prediction results without running
+the training notebook.
+
+### Dashboard features
+
+- Upload network traffic files for classification.
+- Generate predictions using the trained Random Forest model.
+- View total, benign, and suspicious network flow counts.
+- Visualize traffic classification distributions.
+- Review prediction results by uploaded dataset.
+
+### Deployment demonstration
+
+The dashboard was demonstrated using eight CIC-IDS2017 Parquet files containing
+over 2.3 million network flows. Approximately 14.4% of the flows were classified
+as suspicious. These results represent model predictions rather than measured
+classification accuracy.
+
+![Streamlit Dashboard](Streamlit%20Dashboard.png)
+
+*Figure 1. Interactive Streamlit network intrusion detection dashboard.*
+
 | Generated file | Contents |
 | --- | --- |
 | `network_ids.joblib` | Saved preprocessing pipeline, classifier, and expected feature columns |
